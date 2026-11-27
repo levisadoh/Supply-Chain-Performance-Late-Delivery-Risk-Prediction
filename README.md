@@ -39,13 +39,13 @@ The analysis uses `DataCoSupplyChainDataset.csv`, with about 180,519 order-item 
 
 Total revenue was $36,784,735.01 and total profit $3,966,902.97. Fishing led category sales at about $6.9M, followed by Cleats and Camping & Hiking.
 
-![Sales and profit overview]<img width="1510" height="611" alt="download (2)" src="https://github.com/user-attachments/assets/47bb3d98-f93d-4908-88e1-575779827292" />
+<img width="1510" height="611" alt="download (2)" src="https://github.com/user-attachments/assets/47bb3d98-f93d-4908-88e1-575779827292" />
 
 ### Regional performance dashboard
 
 Sales, market share, profit margin, order counts, profit and late-delivery risk by region. Late-delivery risk ranges from 48.8% (Canada) to 58.0% (Central Africa). The "Overall Late Delivery Rate" card shows the share of records flagged by `Late_delivery_risk`.
 
-![Regional performance dashboard]<img width="1807" height="2259" alt="download (3)" src="https://github.com/user-attachments/assets/0e2d6cb8-df72-4de6-b172-5d35cfc7e908" />
+<img width="1807" height="2259" alt="download (3)" src="https://github.com/user-attachments/assets/0e2d6cb8-df72-4de6-b172-5d35cfc7e908" />
 
 ### Model comparison
 
@@ -60,13 +60,13 @@ Test-set results using each model's default predictions:
 
 The four models perform very similarly, with no clear overall winner. Flagging every record would give about 0.548 accuracy and precision, 1.000 recall and 0.708 F1-score (estimated from the 54.83% flag rate). The models improve on its accuracy and precision, but not its recall or F1-score. These results are not for the 0.30 threshold.
 
-![Model comparison]<img width="1383" height="684" alt="download (4)" src="https://github.com/user-attachments/assets/469a80cf-6e31-40e3-b502-1df21f32674d" />
+<img width="1383" height="684" alt="download (4)" src="https://github.com/user-attachments/assets/469a80cf-6e31-40e3-b502-1df21f32674d" />
 
 ### XGBoost feature importance
 
 Permutation importance scored on recall at the default 0.50 threshold. Values are the original score minus the score after shuffling a feature, so **negative values mean recall increased after shuffling**, despite the axis label. Shipping Mode and scheduled shipping days cause the largest changes, which shows that predictions are sensitive to them. This chart should not be read as a standard importance ranking.
 
-![XGBoost feature importance]<img width="998" height="584" alt="download (5)" src="https://github.com/user-attachments/assets/09d47b09-1975-4de4-9433-a62e4dd92630" />
+<img width="998" height="584" alt="download (5)" src="https://github.com/user-attachments/assets/09d47b09-1975-4de4-9433-a62e4dd92630" />
 
 ## Key Findings
 
