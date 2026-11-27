@@ -35,11 +35,38 @@ The analysis uses `DataCoSupplyChainDataset.csv`, with about 180,519 order-item 
 
 ## Dashboards and Visualisations
 
-- Revenue and profit KPI cards with the top 10 product categories by sales
-- Regional dashboard covering sales, market share, profit margin, order volume, profit and late-delivery risk
-- Model comparison charts
-- Random Forest and XGBoost confusion matrix outputs
-- XGBoost permutation importance chart
+### Sales and profit overview
+
+Total revenue was $36,784,735.01 and total profit $3,966,902.97. Fishing led category sales at about $6.9M, followed by Cleats and Camping & Hiking.
+
+![Sales and profit overview](images/01_sales_profit_overview.png)
+
+### Regional performance dashboard
+
+Sales, market share, profit margin, order counts, profit and late-delivery risk by region. Late-delivery risk ranges from 48.8% (Canada) to 58.0% (Central Africa). The "Overall Late Delivery Rate" card shows the share of records flagged by `Late_delivery_risk`.
+
+![Regional performance dashboard](images/02_regional_dashboard.png)
+
+### Model comparison
+
+Test-set results using each model's default predictions:
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.697 | 0.850 | 0.543 | 0.662 | 0.729 |
+| Decision Tree | 0.697 | 0.847 | 0.545 | 0.663 | 0.731 |
+| Random Forest | 0.696 | 0.822 | 0.569 | 0.672 | 0.730 |
+| XGBoost | 0.696 | 0.837 | 0.553 | 0.666 | 0.730 |
+
+The four models perform very similarly, with no clear overall winner. Flagging every record would give about 0.548 accuracy and precision, 1.000 recall and 0.708 F1-score (estimated from the 54.83% flag rate). The models improve on its accuracy and precision, but not its recall or F1-score. These results are not for the 0.30 threshold.
+
+![Model comparison](images/03_model_comparison.png)
+
+### XGBoost feature importance
+
+Permutation importance scored on recall at the default 0.50 threshold. Values are the original score minus the score after shuffling a feature, so **negative values mean recall increased after shuffling**, despite the axis label. Shipping Mode and scheduled shipping days cause the largest changes, which shows that predictions are sensitive to them. This chart should not be read as a standard importance ranking.
+
+![XGBoost feature importance](images/06_xgboost_feature_importance.png)
 
 ## Key Findings
 
@@ -65,7 +92,7 @@ First Class and Second Class have much higher risk rates than Standard Class. Th
 
 - Western Europe generated the most sales, followed by Central America.
 - Together they contributed about $11.56M, roughly 31% of total sales.
-- Late-delivery risk appears across regions, not in just one market.
+- Late-delivery risk appears across regions, ranging from 48.8% (Canada) to 58.0% (Central Africa).
 
 ## Predictive Modelling
 
@@ -133,7 +160,7 @@ Timings are indicative. Success should be judged using actual late-delivery rate
 - **Baselines:** the models still need to be compared with simple benchmarks, such as flagging every record or using shipping mode alone.
 - **Threshold choice:** 0.30 was the lowest value tested. It should be justified using false-alert rates, team capacity and the costs of missed and false alerts.
 - **Model selection:** XGBoost was carried forward for tuning, while the first standalone confusion matrix used Random Forest. Final selection should follow a documented rule based on validation or cross-validation.
-- **Overlapping features:** related inputs, such as shipping mode and scheduled days, can affect how permutation importance is interpreted.
+- **Feature importance:** shipping mode and scheduled days are related, and shuffling one alone may create unrealistic combinations. This is a possible reason for the negative values. Importance should be rechecked using ROC-AUC, shuffling the two features together.
 - **Target definition:** the model predicts the dataset's risk label. Its relationship to actual delivery timing should be checked.
 - **Business impact:** no savings, retention gains or delay reductions have been measured.
 
